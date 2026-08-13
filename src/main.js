@@ -18,8 +18,13 @@ const confettiCanvas = document.querySelector("#confetti");
 let selectedVote = isValidVote(localStorage.getItem("nuevoKi.vote")) ? localStorage.getItem("nuevoKi.vote") : null;
 let muted = localStorage.getItem("nuevoKi.muted") === "true";
 let audioContext;
+let currentStep = 1;
+let radarBeepTimer;
+let radarBeepCount = 0;
 
 function showScreen(step) {
+  currentStep = step;
+  stopRadarLoop();
   screens.forEach((screen) => {
     const current = Number(screen.dataset.screen) === step;
     screen.hidden = !current;
@@ -34,6 +39,7 @@ function showScreen(step) {
   heading?.setAttribute("tabindex", "-1");
   requestAnimationFrame(() => heading?.focus({ preventScroll: true }));
   window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  if (step === 2 && !selectedVote) startRadarLoop();
 }
 
 function setMuted(next) {
@@ -43,6 +49,8 @@ function setMuted(next) {
   soundButton.setAttribute("aria-label", muted ? "Activar efectos de sonido" : "Silenciar efectos de sonido");
   soundButton.querySelector(".sound-toggle__icon").textContent = muted ? "×" : "♪";
   soundButton.querySelector(".sound-toggle__label").textContent = muted ? "Silencio" : "Sonido";
+  if (muted) stopRadarLoop();
+  else if (currentStep === 2 && !selectedVote) startRadarLoop();
 }
 
 function getAudioContext() {
@@ -99,6 +107,26 @@ function playScanSound() {
   playTone(1480, 1.02, 0.22, "triangle", 0.035);
 }
 
+function playRadarBeep() {
+  const frequency = radarBeepCount % 2 ? 1160 : 980;
+  radarBeepCount += 1;
+  playTone(frequency, 0, 0.07, "square", 0.022);
+  playTone(frequency * 2, 0.018, 0.045, "sine", 0.012);
+}
+
+function startRadarLoop() {
+  if (radarBeepTimer || muted || selectedVote || currentStep !== 2 || document.hidden) return;
+  soundButton.classList.add("is-scanning");
+  playRadarBeep();
+  radarBeepTimer = window.setInterval(playRadarBeep, 500);
+}
+
+function stopRadarLoop() {
+  soundButton.classList.remove("is-scanning");
+  if (radarBeepTimer) window.clearInterval(radarBeepTimer);
+  radarBeepTimer = undefined;
+}
+
 function playVoteSound(vote) {
   const base = vote === "Azul" ? 440 : 520;
   playTone(base, 0, 0.2, "sine", 0.055);
@@ -108,6 +136,7 @@ function playVoteSound(vote) {
 
 function selectVote(vote, celebrate = true) {
   if (!isValidVote(vote)) return;
+  stopRadarLoop();
   selectedVote = vote;
   localStorage.setItem("nuevoKi.vote", vote);
   document.body.dataset.team = vote.toLowerCase();
@@ -185,6 +214,11 @@ soundButton.addEventListener("click", () => {
     playSweep(620, 1080, 0, 0.16, 0.035);
     playTone(1320, 0.13, 0.1, "sine", 0.025);
   }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopRadarLoop();
+  else if (currentStep === 2 && !selectedVote) startRadarLoop();
 });
 
 voteButtons.forEach((button) => button.addEventListener("click", () => selectVote(button.dataset.vote)));
