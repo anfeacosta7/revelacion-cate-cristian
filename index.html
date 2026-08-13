@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="Un nuevo ki está por llegar. ¿Te unes a la misión?" />
     <meta name="twitter:image" content="__PUBLIC_URL__/og.jpg" />
     <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
     <title>Misión: Nuevo Ki | Cate y Cristian</title>
     <script type="module" src="/src/main.js"></script>
   </head>
@@ -66,7 +67,16 @@
         <div class="eyebrow"><span class="eyebrow__dot"></span> Ki localizado</div>
         <div class="orb-stage" aria-hidden="true">
           <div class="orb-aura orb-aura--outer"></div><div class="orb-aura orb-aura--inner"></div>
-          <div class="ki-orb"><span>✦</span><i></i><b></b></div><span class="orbit orbit--one"></span><span class="orbit orbit--two"></span>
+          <div class="dragon-ball-set">
+            <span class="dragon-ball dragon-ball--1"><i>★</i></span>
+            <span class="dragon-ball dragon-ball--2"><i>★★</i></span>
+            <span class="dragon-ball dragon-ball--3"><i>★★★</i></span>
+            <span class="dragon-ball dragon-ball--4"><i>★★★★</i></span>
+            <span class="dragon-ball dragon-ball--5"><i>★★★★★</i></span>
+            <span class="dragon-ball dragon-ball--6"><i>★★★★★★</i></span>
+            <span class="dragon-ball dragon-ball--7"><i>★★★★★★★</i></span>
+          </div>
+          <span class="orbit orbit--one"></span><span class="orbit orbit--two"></span>
         </div>
         <div class="section-heading">
           <p class="kicker">LA MISIÓN HA SIDO ASIGNADA</p>
@@ -87,10 +97,10 @@
           <p class="countdown__ended" id="countdown-ended" hidden>¡La misión ya comenzó!</p>
         </div>
         <fieldset class="vote-panel">
-          <legend>¿Qué te dice tu scouter?</legend><p>Elige tu equipo y deja que tu intuición hable.</p>
+          <legend>¿Qué te dice tu radar?</legend><p>Elige tu equipo y deja que tu intuición hable.</p>
           <div class="vote-grid">
-            <button class="vote-button vote-button--blue" data-vote="Azul" type="button" aria-pressed="false"><span class="vote-button__orb">✦</span><span><small>EQUIPO KI</small><strong>AZUL</strong><em>¿Será niño?</em></span><i aria-hidden="true">✓</i></button>
-            <button class="vote-button vote-button--pink" data-vote="Rosa" type="button" aria-pressed="false"><span class="vote-button__orb">✦</span><span><small>EQUIPO KI</small><strong>ROSA</strong><em>¿Será niña?</em></span><i aria-hidden="true">✓</i></button>
+            <button class="vote-button vote-button--blue" data-vote="Azul" type="button" aria-pressed="false"><span class="vote-button__orb" aria-hidden="true"><span>★★★</span></span><span><small>EQUIPO KI</small><strong>AZUL</strong><em>¿Será niño?</em></span><i aria-hidden="true">✓</i></button>
+            <button class="vote-button vote-button--pink" data-vote="Rosa" type="button" aria-pressed="false"><span class="vote-button__orb" aria-hidden="true"><span>★★★★★★★</span></span><span><small>EQUIPO KI</small><strong>ROSA</strong><em>¿Será niña?</em></span><i aria-hidden="true">✓</i></button>
           </div>
         </fieldset>
         <aside class="dress-code"><span aria-hidden="true">✦</span><div><small>CÓDIGO DE MISIÓN</small><strong>Asiste usando el color de tu equipo</strong></div></aside>

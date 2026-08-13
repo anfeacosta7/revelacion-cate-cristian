@@ -1,4 +1,3 @@
-import "./style.css";
 import { buildWhatsAppUrl, cleanName, getCountdown, isValidName, isValidVote } from "./lib.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -72,9 +71,32 @@ function playTone(frequency, start, duration, type = "sine", volume = 0.06) {
   oscillator.stop(context.currentTime + start + duration + 0.02);
 }
 
+function playSweep(fromFrequency, toFrequency, start, duration, volume = 0.04) {
+  if (muted) return;
+  const context = getAudioContext();
+  if (!context) return;
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  const beginsAt = context.currentTime + start;
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(fromFrequency, beginsAt);
+  oscillator.frequency.exponentialRampToValueAtTime(toFrequency, beginsAt + duration);
+  gain.gain.setValueAtTime(0.0001, beginsAt);
+  gain.gain.exponentialRampToValueAtTime(volume, beginsAt + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, beginsAt + duration);
+  oscillator.connect(gain).connect(context.destination);
+  oscillator.start(beginsAt);
+  oscillator.stop(beginsAt + duration + 0.02);
+}
+
 function playScanSound() {
-  [420, 540, 680, 880].forEach((frequency, index) => playTone(frequency, index * 0.14, 0.18, "sine", 0.05));
-  playTone(1320, 0.62, 0.35, "triangle", 0.045);
+  playSweep(180, 1240, 0, 0.72, 0.027);
+  [0.08, 0.28, 0.48, 0.68].forEach((start, index) => {
+    playTone(index % 2 ? 1040 : 820, start, 0.075, "square", 0.025);
+    playTone(index % 2 ? 2080 : 1640, start + 0.025, 0.055, "sine", 0.018);
+  });
+  playSweep(760, 1480, 0.78, 0.28, 0.04);
+  playTone(1480, 1.02, 0.22, "triangle", 0.035);
 }
 
 function playVoteSound(vote) {
@@ -158,7 +180,11 @@ trackButton.addEventListener("click", () => {
 
 soundButton.addEventListener("click", () => {
   setMuted(!muted);
-  if (!muted) { getAudioContext(); playTone(660, 0, 0.18, "sine", 0.045); }
+  if (!muted) {
+    getAudioContext();
+    playSweep(620, 1080, 0, 0.16, 0.035);
+    playTone(1320, 0.13, 0.1, "sine", 0.025);
+  }
 });
 
 voteButtons.forEach((button) => button.addEventListener("click", () => selectVote(button.dataset.vote)));
