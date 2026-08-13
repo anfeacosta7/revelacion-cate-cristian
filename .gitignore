@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+.DS_Store
+work/
+outputs/
+app/
+build/
+db/
+drizzle/
+examples/
+worker/
+.openai/
+package-lock.json
+*.ts
+*.mjs

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8ea" />
+    <meta name="description" content="Cate y Cristian te invitan a una misión muy especial. Detecta el nuevo ki, elige tu equipo y confirma tu asistencia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Misión: Nuevo Ki" />
+    <meta property="og:description" content="Un nuevo ki está por llegar. ¿Te unes a la misión de Cate y Cristian?" />
+    <meta property="og:url" content="__PUBLIC_URL__/" />
+    <meta property="og:image" content="__PUBLIC_URL__/og.jpg" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Misión Nuevo Ki, 29 de agosto de 2026" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Misión: Nuevo Ki" />
+    <meta name="twitter:description" content="Un nuevo ki está por llegar. ¿Te unes a la misión?" />
+    <meta name="twitter:image" content="__PUBLIC_URL__/og.jpg" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>Misión: Nuevo Ki | Cate y Cristian</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+    <div class="ambient" aria-hidden="true">
+      <span class="cloud cloud--one"></span><span class="cloud cloud--two"></span>
+      <span class="energy energy--blue"></span><span class="energy energy--pink"></span>
+      <span class="spark spark--one"></span><span class="spark spark--two"></span><span class="spark spark--three"></span>
+    </div>
+
+    <main class="app-shell" id="app">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand__orb" aria-hidden="true">✦</span><span>MISIÓN <b>NUEVO KI</b></span></a>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Silenciar efectos de sonido"><span class="sound-toggle__icon" aria-hidden="true">♪</span><span class="sound-toggle__label">Sonido</span></button>
+      </header>
+
+      <nav class="progress" aria-label="Progreso de la misión">
+        <span class="progress__step is-active" data-progress="1"><b>1</b><em>Detectar</em></span><span class="progress__line" aria-hidden="true"></span>
+        <span class="progress__step" data-progress="2"><b>2</b><em>Elegir</em></span><span class="progress__line" aria-hidden="true"></span>
+        <span class="progress__step" data-progress="3"><b>3</b><em>Confirmar</em></span>
+      </nav>
+
+      <section class="screen screen--welcome is-active" id="inicio" data-screen="1" aria-labelledby="welcome-title">
+        <div class="eyebrow"><span class="eyebrow__dot"></span> Señal entrante</div>
+        <div class="radar-wrap" aria-hidden="true">
+          <div class="radar-glow radar-glow--blue"></div><div class="radar-glow radar-glow--pink"></div>
+          <div class="radar">
+            <span class="radar__ring radar__ring--one"></span><span class="radar__ring radar__ring--two"></span>
+            <span class="radar__cross radar__cross--x"></span><span class="radar__cross radar__cross--y"></span><span class="radar__sweep"></span>
+            <span class="radar__ping radar__ping--blue"></span><span class="radar__ping radar__ping--pink"></span><span class="radar__core"><i>✦</i></span>
+          </div>
+          <span class="signal signal--one">⌁</span><span class="signal signal--two">⌁</span>
+        </div>
+        <div class="welcome-copy">
+          <p class="kicker">ATENCIÓN, GUERREROS</p>
+          <h1 id="welcome-title">¡Se ha detectado un nuevo <span>ki</span> superpoderoso!</h1>
+          <p class="lead">Una energía pequeñita está por llegar a la familia de <strong>Cate y Cristian</strong>. Tu misión comienza aquí.</p>
+        </div>
+        <button class="primary-button" id="track-button" type="button"><span>Rastrear Ki</span><span class="primary-button__icon" aria-hidden="true">→</span></button>
+        <p class="microcopy"><span aria-hidden="true">◉</span> Activa el sonido para vivir la experiencia completa</p>
+      </section>
+
+      <section class="screen screen--mission" id="mision" data-screen="2" aria-labelledby="mission-title" hidden>
+        <div class="eyebrow"><span class="eyebrow__dot"></span> Ki localizado</div>
+        <div class="orb-stage" aria-hidden="true">
+          <div class="orb-aura orb-aura--outer"></div><div class="orb-aura orb-aura--inner"></div>
+          <div class="ki-orb"><span>✦</span><i></i><b></b></div><span class="orbit orbit--one"></span><span class="orbit orbit--two"></span>
+        </div>
+        <div class="section-heading">
+          <p class="kicker">LA MISIÓN HA SIDO ASIGNADA</p>
+          <h2 id="mission-title">Prepárate para descubrir un gran secreto</h2>
+          <p>Celebremos juntos el nuevo ki que está por llegar.</p>
+        </div>
+        <div class="event-card">
+          <div class="event-card__item"><span class="event-card__icon" aria-hidden="true">▦</span><div><small>FECHA</small><strong>Sábado, 29 de agosto</strong></div></div>
+          <div class="event-card__item"><span class="event-card__icon" aria-hidden="true">◷</span><div><small>HORA</small><strong>3:00 p. m.</strong></div></div>
+          <div class="event-card__item event-card__item--wide"><span class="event-card__icon" aria-hidden="true">⌖</span><div><small>LUGAR</small><strong>Conjunto Geranios, Facatativá</strong></div></div>
+        </div>
+        <div class="countdown" aria-labelledby="countdown-title">
+          <span class="countdown__label" id="countdown-title">Tiempo para reunir nuestra energía</span>
+          <div class="countdown__numbers" id="countdown-values" aria-live="polite">
+            <span><b id="days">00</b><small>DÍAS</small></span><i>:</i><span><b id="hours">00</b><small>HORAS</small></span><i>:</i>
+            <span><b id="minutes">00</b><small>MIN</small></span><i>:</i><span><b id="seconds">00</b><small>SEG</small></span>
+          </div>
+          <p class="countdown__ended" id="countdown-ended" hidden>¡La misión ya comenzó!</p>
+        </div>
+        <fieldset class="vote-panel">
+          <legend>¿Qué te dice tu scouter?</legend><p>Elige tu equipo y deja que tu intuición hable.</p>
+          <div class="vote-grid">
+            <button class="vote-button vote-button--blue" data-vote="Azul" type="button" aria-pressed="false"><span class="vote-button__orb">✦</span><span><small>EQUIPO KI</small><strong>AZUL</strong><em>¿Será niño?</em></span><i aria-hidden="true">✓</i></button>
+            <button class="vote-button vote-button--pink" data-vote="Rosa" type="button" aria-pressed="false"><span class="vote-button__orb">✦</span><span><small>EQUIPO KI</small><strong>ROSA</strong><em>¿Será niña?</em></span><i aria-hidden="true">✓</i></button>
+          </div>
+        </fieldset>
+        <aside class="dress-code"><span aria-hidden="true">✦</span><div><small>CÓDIGO DE MISIÓN</small><strong>Asiste usando el color de tu equipo</strong></div></aside>
+        <button class="primary-button" id="continue-button" type="button" disabled><span>Continuar misión</span><span class="primary-button__icon" aria-hidden="true">→</span></button>
+        <p class="selection-status" id="selection-status" aria-live="polite">Selecciona un equipo para continuar</p>
+      </section>
+
+      <section class="screen screen--confirm" id="confirmar" data-screen="3" aria-labelledby="confirm-title" hidden>
+        <div class="eyebrow"><span class="eyebrow__dot"></span> Última fase</div>
+        <div class="mission-seal" aria-hidden="true"><span>✓</span><i></i></div>
+        <div class="section-heading"><p class="kicker">CASI LO LOGRAS</p><h2 id="confirm-title">Confirma tu lugar en esta aventura</h2><p>Tu energía hará que este día sea todavía más especial.</p></div>
+        <div class="vote-summary" id="vote-summary"><span class="vote-summary__orb">✦</span><div><small>TU VOTO DE KI</small><strong id="vote-summary-label">Equipo pendiente</strong></div><button id="change-vote" type="button">Cambiar</button></div>
+        <form class="rsvp-form" id="rsvp-form" novalidate>
+          <label for="guest-name">Tu nombre</label>
+          <div class="input-wrap"><span aria-hidden="true">●</span><input id="guest-name" name="guestName" type="text" minlength="2" maxlength="50" autocomplete="name" placeholder="¿Cómo te llamas?" required aria-describedby="name-hint name-error" /></div>
+          <small id="name-hint">Así sabremos quién envía su energía.</small><p class="form-error" id="name-error" role="alert"></p>
+          <button class="whatsapp-button" type="submit"><span class="whatsapp-button__icon" aria-hidden="true">◔</span><span>Enviar mi energía <small>vía WhatsApp</small></span><b aria-hidden="true">→</b></button>
+        </form>
+        <p class="privacy-note"><span aria-hidden="true">⌖</span> La torre y el apartamento se compartirán en privado al confirmar.</p>
+        <div class="closing-note"><span>✦</span><p>Cate y Cristian te esperan<br /><strong>para vivir esta misión juntos</strong></p><span>✦</span></div>
+      </section>
+    </main>
+
+    <noscript><section class="noscript-card"><h1>Misión: Nuevo Ki</h1><p>Cate y Cristian te esperan el sábado 29 de agosto de 2026 a las 3:00 p. m. en el Conjunto Geranios, Facatativá.</p><a href="https://wa.me/573166284260">Confirmar por WhatsApp</a></section></noscript>
+  </body>
+</html>
